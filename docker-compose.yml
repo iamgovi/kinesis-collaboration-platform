@@ -1,0 +1,15 @@
+services:
+  postgres:
+    image: postgres:15
+    container_name: kinesis-postgres
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-kinesis_db}
+      POSTGRES_USER: ${POSTGRES_USER:-kinesis}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-kinesis_dev}
+    ports:
+      - "5433:5432"
+    volumes:
+      - kinesis_postgres_data:/var/lib/postgresql/data
+
+volumes:
+  kinesis_postgres_data:
